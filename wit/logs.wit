@@ -1,10 +1,10 @@
 interface logs {
     use types.{instrumentation-scope, %resource, value, key-value};
     use tracing.{span-id, trace-id, trace-flags};
-    use wasi:clocks/wall-clock@0.2.0.{datetime};
+    use wasi:clocks/wall-clock@0.2.11.{datetime};
 
     /// Called when a log is emitted.
-    on-emit: func(data: log-record);
+    on-emit: async func(data: log-record);
 
     /// Represents the recording of an event.
     record log-record {
